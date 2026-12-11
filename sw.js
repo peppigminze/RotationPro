@@ -1,5 +1,5 @@
 // RotationPro Service Worker – App-Shell offline, Schriften zur Laufzeit gecacht
-const VERSION = '122f0a2006';
+const VERSION = '9c4407e9de';
 const CACHE = 'rotationpro-' + VERSION;
 const FONT_CACHE = 'rotationpro-fonts';
 const ASSETS = [
@@ -26,9 +26,11 @@ const ASSETS = [
   './js/modes/stats.js',
   './js/modes/systems.js',
   './js/modes/tactics.js',
+  './js/pm-kit.js',
   './js/ui/court.js',
   './js/ui/dom.js',
   './js/ui/icons.js',
+  './js/ui/pmbar.js',
   './js/ui/qvisual.js',
   './js/ui/render.js',
   './js/ui/share.js',

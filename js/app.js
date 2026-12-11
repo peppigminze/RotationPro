@@ -5,6 +5,7 @@ import { state, loadState, persist } from './ui/store.js';
 import { PRESET_SYSTEMS } from './engine/systems.js';
 import { PLAYABLE_ROLES } from './engine/core.js';
 import { icon } from './ui/icons.js';
+import { mountBar, syncBarLang } from './ui/pmbar.js';
 
 addStrings({
   de: {
@@ -64,6 +65,7 @@ function renderChrome() {
   for (const n of NAV) {
     nav.append(h('a', { href: '#/' + n.id, class: 'nav-item', 'data-nav': n.id, onclick: () => haptic(6) }, icon(n.icon, 24), h('span', {}, t('nav.' + n.id))));
   }
+  syncBarLang(); // peppigminze-Leiste folgt der App-Sprache
 }
 
 export function rolePicker(onDone) {
@@ -145,6 +147,7 @@ async function main() {
   bindSettings(state.settings);
   applyTheme();
   renderChrome();
+  mountBar(document.getElementById('pmTop')); // gemeinsame peppigminze-Leiste (Hub-Link, Ton, Anleitung)
   window.addEventListener('hashchange', route);
   await route();
   if (!state.settings.onboarded) onboarding();

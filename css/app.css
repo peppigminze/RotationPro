@@ -45,6 +45,8 @@ p { margin: 0 0 .6em; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 /* ---------- Chrome ---------- */
+/* Zeile für die gemeinsame peppigminze-Leiste (js/pm-kit.js): Rück-Link zum Hub, Ton, Anleitung */
+.pm-top { display: flex; padding: 6px 14px 2px; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-d); font-weight: 800; font-size: 1.35rem; color: var(--text); text-decoration: none; letter-spacing: .02em; font-style: italic; }
 .brand-ball { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(from 20deg, var(--accent) 0 120deg, #2E6FD1 120deg 240deg, #F4F7FB 240deg 360deg); box-shadow: inset 0 0 0 2px var(--bg); }
