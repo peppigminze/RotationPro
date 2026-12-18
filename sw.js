@@ -1,11 +1,18 @@
 // RotationPro Service Worker – App-Shell offline, Schriften zur Laufzeit gecacht
-const VERSION = '9c4407e9de';
+const VERSION = '8956627a77';
 const CACHE = 'rotationpro-' + VERSION;
-const FONT_CACHE = 'rotationpro-fonts';
 const ASSETS = [
   './index.html',
   './manifest.json',
   './css/app.css',
+  './css/fonts/barlow-condensed-latin-500-normal.woff2',
+  './css/fonts/barlow-condensed-latin-600-normal.woff2',
+  './css/fonts/barlow-condensed-latin-700-normal.woff2',
+  './css/fonts/barlow-condensed-latin-800-normal.woff2',
+  './css/fonts/barlow-latin-400-normal.woff2',
+  './css/fonts/barlow-latin-500-normal.woff2',
+  './css/fonts/barlow-latin-600-normal.woff2',
+  './css/fonts/fonts.css',
   './js/app.js',
   './js/engine/analysis.js',
   './js/engine/core.js',
@@ -47,21 +54,13 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('rotationpro-') && k !== CACHE && k !== FONT_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('rotationpro-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(caches.open(FONT_CACHE).then(async (c) => {
-      const hit = await c.match(req);
-      const net = fetch(req).then((res) => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => hit);
-      return hit || net;
-    }));
-    return;
-  }
   if (url.origin !== location.origin) return;
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
